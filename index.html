@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DB3 Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>SQLite DB3 Converter</h1>
+        <p>Convert DB3 / SQLite databases into CSV or Excel</p>
+    </header>
+
+    <div class="upload-box" id="dropZone">
+
+        <input
+            type="file"
+            id="dbFile"
+            accept=".db3,.sqlite,.db"
+            hidden
+        >
+
+        <button id="browseBtn">
+            Select Database
+        </button>
+
+        <p>
+            or Drag & Drop your DB3 file here
+        </p>
+
+    </div>
+
+    <div id="databaseInfo"></div>
+
+    <div class="main">
+
+        <div class="sidebar">
+
+            <h3>Tables</h3>
+
+            <ul id="tableList">
+
+            </ul>
+
+        </div>
+
+        <div class="content">
+
+            <div class="toolbar">
+
+                <input
+                    type="text"
+                    id="searchBox"
+                    placeholder="Search..."
+                >
+
+                <button id="exportCSV">
+                    Export CSV
+                </button>
+
+                <button id="exportExcel">
+                    Export Excel
+                </button>
+
+                <button id="exportAllCSV">
+                    Export All CSV
+                </button>
+
+                <button id="exportAllExcel">
+                    Export All Excel
+                </button>
+
+            </div>
+
+            <div class="table-container">
+
+                <table id="previewTable">
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="db.js"></script>
+<script src="export.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+
+
+</body>
+</html>
